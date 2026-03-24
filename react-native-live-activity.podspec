@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
   s.license      = package["license"]
   s.authors      = package["author"]
 
-  s.platforms    = { :ios => "16.1" }
+  s.platforms    = { :ios => "15.1" }
   s.source       = { :git => "https://github.com/panter/react-native-live-activity.git", :tag => "#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
