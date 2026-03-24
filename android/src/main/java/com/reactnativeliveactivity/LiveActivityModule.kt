@@ -1,4 +1,6 @@
 package com.reactnativeliveactivity
+
+import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
@@ -10,11 +12,27 @@ class LiveActivityModule(reactContext: ReactApplicationContext) : ReactContextBa
         return "LiveActivity"
     }
 
-    // Example method
-    // See https://reactnative.dev/docs/native-modules-android
     @ReactMethod
-    fun multiply(a: Int, b: Int, promise: Promise) {
-          promise.resolve(a * b)
-        }
-
+    fun startActivity(data: String, promise: Promise) {
+        // Live Activities are iOS-only; resolve null on Android
+        promise.resolve(null)
     }
+
+    @ReactMethod
+    fun listAllActivities(promise: Promise) {
+        // Live Activities are iOS-only; resolve empty array on Android
+        promise.resolve(Arguments.createArray())
+    }
+
+    @ReactMethod
+    fun endActivity(id: String, promise: Promise) {
+        // Live Activities are iOS-only
+        promise.resolve(null)
+    }
+
+    @ReactMethod
+    fun updateActivity(id: String, data: String, promise: Promise) {
+        // Live Activities are iOS-only
+        promise.resolve(null)
+    }
+}
